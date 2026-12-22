@@ -1,0 +1,79 @@
+name: Publish Post to paklena
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Тип публикации (article или note)"
+        required: true
+        default: "article"
+        type: choice
+        options:
+          - article
+          - note
+      title:
+        description: "Заголовок"
+        required: true
+        type: string
+      rubric:
+        description: "Рубрика (только для article)"
+        required: false
+        default: "Дневник мастерской"
+        type: string
+      excerpt:
+        description: "Короткий анонс (только для article)"
+        required: false
+        type: string
+      body:
+        description: "Текст статьи или заметки"
+        required: true
+        type: string
+      image:
+        description: "URL изображения обложки (опционально)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Update content.json
+        env:
+          INPUT_KIND: ${{ inputs.kind }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_RUBRIC: ${{ inputs.rubric }}
+          INPUT_EXCERPT: ${{ inputs.excerpt }}
+          INPUT_BODY: ${{ inputs.body }}
+          INPUT_IMAGE: ${{ inputs.image }}
+        run: |
+          if [ "$INPUT_KIND" = "note" ]; then
+            python3 scripts/publish_post.py note \
+              --title "$INPUT_TITLE" \
+              --text "$INPUT_BODY"
+          else
+            python3 scripts/publish_post.py article \
+              --title "$INPUT_TITLE" \
+              --rubric "$INPUT_RUBRIC" \
+              --excerpt "${INPUT_EXCERPT:-Новый материал из мастерской paklena}" \
+              --body "$INPUT_BODY" \
+              --image "$INPUT_IMAGE"
+          fi
+
+      - name: Commit updated content.json
+        run: |
+          git config user.name "paklena-bot"
+          git config user.email "bot@paklena.local"
+          git add content.json
+          git diff --cached --quiet || git commit -m "chore(media): publish ${{ inputs.kind }} - ${{ inputs.title }}"
+          git push

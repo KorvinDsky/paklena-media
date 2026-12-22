@@ -1,0 +1,10 @@
+# Локальные файлы схем пайплайна (не публикуются в медиа-репозиторий)
+pipeline.html
+pipeline-poster.html
+paklena-pipeline.png
+
+# Служебные файлы ОС и Python
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

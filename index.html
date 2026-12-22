@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>paklena — Независимая студия вязания и авторский журнал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Шапка бренда paklena -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-top-row">
+        <span>Москва • Ташкент | Авторская мастерская и журнал одного мастера</span>
+        <span>Выпуск: Вт / Пт 11:00 МСК • <a href="#newsletter-box" style="color: var(--moss-primary); text-decoration: none; font-weight: 600;">Письма из студии →</a></span>
+      </div>
+
+      <div class="brand-logo-wrap" onclick="switchMainView('journal')">
+        <div class="brand-wordmark">paklena</div>
+        <div class="brand-ornament">🌿 🧶</div>
+        <div class="brand-tagline">От первого наброска и образца до готовой вязаной вещи</div>
+      </div>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-view="journal" onclick="switchMainView('journal')">Журнал</button>
+        <button class="nav-link" data-view="tutorials" onclick="switchMainView('tutorials')">Учимся вязать</button>
+        <button class="nav-link" data-view="workshops" onclick="switchMainView('workshops')">Мастер-классы</button>
+        <button class="nav-link" data-view="collections" onclick="switchMainView('collections')">Коллекции</button>
+        <button class="nav-link" data-view="about" onclick="switchMainView('about')">О мастерской</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основной контейнер страниц -->
+  <main class="main-container">
+
+    <!-- ====================================================================
+         РАЗДЕЛ 1: ЖУРНАЛ (Работающее медиа paklena — по макетам ДЗ-2)
+         ==================================================================== -->
+    <section id="view-journal" class="view-section">
+      <!-- Герой-блок выпуска -->
+      <div class="hero-editorial">
+        <div class="hero-editorial__content">
+          <div>
+            <span class="issue-pill">Тема месяца • Новые формы, первые идеи</span>
+            <h1 class="hero-editorial__title" style="margin-top: 14px;">Знакомство с paklena: история одной мастерской</h1>
+            <p class="hero-editorial__lead" style="margin-top: 12px;">
+              Независимый бренд вязаных сумок, одежды и аксессуаров, объединённый с журналом о практике одного мастера. Здесь мы показываем полный путь вещи: от карандашного эскиза, выбора пряжи и расчёта образца после ВТО до камерных мастер-классов.
+            </p>
+          </div>
+          <div>
+            <div class="hero-editorial__meta" style="margin-bottom: 16px;">
+              <span>Автор и мастер: <strong>Лена (paklena)</strong></span>
+              <span>•</span>
+              <span>Москва • Ташкент</span>
+              <span>•</span>
+              <span>Новые выпуски: Вт и Пт</span>
+            </div>
+            <div class="hero-editorial__actions">
+              <button class="btn-primary" onclick="openArticleModal('art-1')">Читать историю мастерской →</button>
+              <button class="btn-secondary" onclick="switchMainView('tutorials')">Перейти к урокам вязания</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-editorial__visual">
+          <img src="https://files.mediiia.ru/postimages/63516/89f6d33e77e944a89da107fb1e27ce97/ea0f6e9a839043c287fa2f689c4f602e_1152x797.jpg" alt="Мастерская paklena — работа над образцом" />
+          <div class="hero-visual-caption">
+            <span>Снимок из мастерской paklena (оригинальный кадр без ИИ-ретуши)</span>
+            <span>Архив #PKL-01</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Фильтр рубрикатора -->
+      <div class="rubric-bar">
+        <div class="rubric-pills" id="rubric-filter-container">
+          <button class="rubric-pill active" onclick="filterArticles('Все', this)">Все материалы (6)</button>
+          <button class="rubric-pill" onclick="filterArticles('Дневник мастерской', this)">Дневник мастерской</button>
+          <button class="rubric-pill" onclick="filterArticles('Разговор с мастером', this)">Разговор с мастером</button>
+          <button class="rubric-pill" onclick="filterArticles('Процесс', this)">Процесс</button>
+          <button class="rubric-pill" onclick="filterArticles('Материалы', this)">Материалы</button>
+          <button class="rubric-pill" onclick="filterArticles('Фотоистория', this)">Фотоистория</button>
+          <button class="rubric-pill" onclick="filterArticles('Едиториал', this)">Едиториал</button>
+        </div>
+        <div style="font-size: 13px; color: var(--text-muted);">
+          Расписание выпуска: <strong>Вт и Пт, 11:00 МСК</strong>
+        </div>
+      </div>
+
+      <!-- Сетка статей журнала -->
+      <div class="articles-grid" id="articles-grid-container"></div>
+
+      <!-- Заметки с рабочего стола + Письмо из мастерской (по макетам ДЗ-2) -->
+      <div class="editorial-split" id="newsletter-box">
+        <div class="desk-notes-box">
+          <div class="section-eyebrow">Короткий формат • Из Telegram и блокнота</div>
+          <h2 style="font-family: var(--font-serif); font-size: 28px; margin-bottom: 12px;">Заметки с рабочего стола</h2>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+            Короткие наблюдения с рабочего стола мастера и свежие заметки из Telegram-канала <strong>@paklena_studio</strong>.
+          </p>
+          <div id="desk-notes-list"></div>
+        </div>
+
+        <div class="studio-letter-box">
+          <div>
+            <div class="section-eyebrow">Ежемесячная рассылка • 1-е число месяца</div>
+            <h2 style="font-family: var(--font-serif); font-size: 28px; margin-bottom: 12px;">Письма из студии</h2>
+            <p class="studio-letter-quote">
+              «Каждое первое число месяца я отправляю одно спокойное письмо: что сейчас на спицах, какие образцы прошли проверку, когда откроется запись на камерный мастер-класс и какие книги о текстиле лежат на моём столе. Без спама и громких распродаж. — Лена»
+            </p>
+          </div>
+          <div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
+              Остаёмся на связи — получите дайджест месяца и памятку по расчёту образца ВТО:
+            </p>
+            <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+              <input type="email" class="newsletter-input" placeholder="Ваш e-mail для писем из мастерской..." required />
+              <button type="submit" class="btn-primary">Подписаться</button>
+            </form>
+            <div id="newsletter-status" style="font-size: 12.5px; color: var(--state-published); margin-top: 8px; display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         РАЗДЕЛ 2: УЧИМСЯ ВЯЗАТЬ (Пошаговые проверенные уроки + Калькулятор ВТО)
+         ==================================================================== -->
+    <section id="view-tutorials" class="view-section" style="display: none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Образовательная практика paklena</div>
+        <h1 class="section-title">Учимся вязать: проверенные техники</h1>
+        <p class="section-subtitle">
+          Все расчёты петель, номера спиц и шаги сборки в уроках <strong>paklena</strong> проверены мастером вручную на реальных образцах — без непроверенных схем и случайных цифр.
+        </p>
+      </div>
+
+      <!-- Интерактивный калькулятор плотности образца до/после ВТО -->
+      <div class="simulator-panel" style="margin-bottom: 36px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <span class="issue-pill">Интерактивный инструмент мастера</span>
+            <h3 style="font-family: var(--font-serif); font-size: 26px; margin-top: 8px;">Калькулятор плотности образца и усадки после ВТО</h3>
+            <p style="font-size: 13.5px; color: var(--text-charcoal);">
+              Рассчитайте точное количество петель для вашего изделия по методу из урока «Прежде чем начать: вяжем образец».
+            </p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px;">
+          <div>
+            <label style="font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 4px;">Петель в 10 см (ДО стирки ВТО):</label>
+            <input type="number" id="calc-st-before" value="18" step="0.5" min="5" max="50" class="newsletter-input" style="width: 100%; border-radius: 8px;" oninput="recalcGauge()" />
+          </div>
+          <div>
+            <label style="font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 4px;">Петель в 10 см (ПОСЛЕ ВТО и сушки):</label>
+            <input type="number" id="calc-st-after" value="19.5" step="0.5" min="5" max="50" class="newsletter-input" style="width: 100%; border-radius: 8px;" oninput="recalcGauge()" />
+          </div>
+          <div>
+            <label style="font-size: 12.5px; font-weight: 600; display: block; margin-bottom: 4px;">Желаемая ширина детали (см):</label>
+            <input type="number" id="calc-target-cm" value="28" step="1" min="5" max="200" class="newsletter-input" style="width: 100%; border-radius: 8px;" oninput="recalcGauge()" />
+          </div>
+          <div style="background: var(--bg-paper-light); border: 1px solid var(--border-warm); border-radius: 8px; padding: 12px 16px;">
+            <div style="font-size: 12px; color: var(--text-muted);">Итоговый расчёт с учётом ВТО + 2 кромочные:</div>
+            <div id="calc-result-text" style="font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--moss-dark); margin-top: 2px;">
+              57 петель (усадка +7.7%)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Список уроков -->
+      <div id="tutorials-list-container"></div>
+    </section>
+
+    <!-- ====================================================================
+         РАЗДЕЛ 3: МАСТЕР-КЛАССЫ (Расписание и запись с защитой ПДн)
+         ==================================================================== -->
+    <section id="view-workshops" class="view-section" style="display: none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Камерные встречи в мастерской • До 6 человек</div>
+        <h1 class="section-title">Мастер-классы по реальным изделиям</h1>
+        <p class="section-subtitle">
+          Мы вяжем не абстрактные упражнения, а реальные вещи из коллекций <strong>paklena</strong>: подарочные мешочки, аксессуары и фактурные образцы. Все материалы включены, а даты и наличие мест подтверждены автором.
+        </p>
+      </div>
+
+      <div id="workshops-list-container"></div>
+    </section>
+
+    <!-- ====================================================================
+         РАЗДЕЛ 4: КОЛЛЕКЦИИ (Лимитированные дропы — Сумка «Мох» и др.)
+         ==================================================================== -->
+    <section id="view-collections" class="view-section" style="display: none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Лимитированные дропы ручной работы</div>
+        <h1 class="section-title">Коллекции paklena</h1>
+        <p class="section-subtitle">
+          Каждая вещь создаётся в одном или нескольких экземплярах. В карточке указаны проверенный состав пряжи с этикетки производителя, фактические замеры после ВТО, техника и правила бережного ухода.
+        </p>
+      </div>
+
+      <div class="products-grid" id="products-grid-container"></div>
+    </section>
+
+    <!-- ====================================================================
+         РАЗДЕЛ 5: О БРЕНДЕ И ОРИГИНАЛЬНЫЕ СЛАЙДЫ ИЗ ПРЕЗЕНТАЦИЙ HSE DESIGN
+         ==================================================================== -->
+    <section id="view-about" class="view-section" style="display: none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Философия и принципы мастерской</div>
+        <h1 class="section-title">Один мастер — один мир</h1>
+        <p class="section-subtitle">
+          <strong>paklena</strong> объединяет российский и узбекистанский контекст (Москва • Ташкент), превращая вязание в современное авторское высказывание и честный журнал о ремесле.
+        </p>
+      </div>
+
+      <!-- Принципы мастерской -->
+      <div class="pipeline-infra-grid" style="margin-bottom: 36px;">
+        <div class="infra-card">
+          <div class="infra-card__title">Авторский подход</div>
+          <p style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">От эскиза до готовой вещи</p>
+          <p style="font-size: 13px; color: var(--text-muted);">Каждая сумка, аксессуар, текст и урок проходят через одни руки. Мы открыто показываем процесс, выбор пряжи и даже роспуск деталей ради точной формы.</p>
+        </div>
+        <div class="infra-card">
+          <div class="infra-card__title">Честные материалы</div>
+          <p style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Точный состав и проверка ВТО</p>
+          <p style="font-size: 13px; color: var(--text-muted);">Снимаем изделия при дневном свете без искажающих фильтров, указываем реальный состав пряжи с этикетки и делаем замеры только после влажно-тепловой обработки.</p>
+        </div>
+        <div class="infra-card">
+          <div class="infra-card__title">Живое комьюнити</div>
+          <p style="font-size: 14px; font-weight: 600; margin-bottom: 6px;">Камерные мастер-классы и рассылка</p>
+          <p style="font-size: 13px; color: var(--text-muted);">Встречаемся в небольших группах до 6 человек в Москве и Ташкенте, а каждое 1-е число месяца отправляем «Письма из студии» с дайджестом и заметками мастера.</p>
+        </div>
+      </div>
+
+      <h2 style="font-family: var(--font-serif); font-size: 32px; margin-bottom: 12px;">Архив мастерской и визуальные материалы</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Нажмите на любой кадр, чтобы рассмотреть его в полном размере:</p>
+      <div class="slides-gallery" id="slides-gallery-container"></div>
+    </section>
+
+  </main>
+
+  <!-- Модальное окно для чтения статей, уроков, слайдов и записи на МК -->
+  <div class="modal-overlay" id="main-modal" onclick="closeModalOnBg(event)">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <div id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Футер сайта (точно по макетам ДЗ-2) -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div style="max-width: 420px;">
+        <div class="brand-wordmark" style="font-size: 32px;">paklena</div>
+        <p style="font-size: 13.5px; color: var(--text-charcoal); margin-top: 8px;">
+          Независимая студия вязания и авторский журнал. Москва, ул. Студийная • Ташкент.<br/>
+          Автоматизация помогает. Ответственность за содержание остаётся у автора.
+        </p>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--moss-primary); margin-bottom: 8px;">Разделы медиа</div>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;">
+          <a href="#journal" onclick="switchMainView('journal'); return false;" style="color: var(--text-charcoal); text-decoration: none;">Журнал и рубрики</a>
+          <a href="#tutorials" onclick="switchMainView('tutorials'); return false;" style="color: var(--text-charcoal); text-decoration: none;">Учимся вязать + Калькулятор ВТО</a>
+          <a href="#workshops" onclick="switchMainView('workshops'); return false;" style="color: var(--text-charcoal); text-decoration: none;">Камерные мастер-классы</a>
+          <a href="#collections" onclick="switchMainView('collections'); return false;" style="color: var(--text-charcoal); text-decoration: none;">Коллекции (Сумка «Мох»)</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--moss-primary); margin-bottom: 8px;">Студия и связь</div>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;">
+          <a href="#about" onclick="switchMainView('about'); return false;" style="color: var(--text-charcoal); text-decoration: none;">О мастерской paklena</a>
+          <a href="#newsletter-box" onclick="switchMainView('journal'); return false;" style="color: var(--text-charcoal); text-decoration: none;">Рассылка «Письма из студии»</a>
+          <a href="https://t.me/paklena_studio" target="_blank" style="color: var(--moss-dark); font-weight: 600; text-decoration: none;">Telegram-канал @paklena_studio ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
