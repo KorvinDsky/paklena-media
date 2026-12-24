@@ -23,10 +23,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONTENT_PATH = ROOT_DIR / "content.json"
-DEFAULT_IMAGE = (
-    "https://files.mediiia.ru/postimages/63516/89f6d33e77e944a89da107fb1e27ce97/"
-    "ea0f6e9a839043c287fa2f689c4f602e_1152x797.jpg"
-)
+DEFAULT_IMAGE = "./images/cables-process.jpg"
 
 MONTHS_RU = [
     "января", "февраля", "марта", "апреля", "мая", "июня",

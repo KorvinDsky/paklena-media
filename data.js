@@ -45,7 +45,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-001",
-      image: "https://files.mediiia.ru/postimages/63516/89f6d33e77e944a89da107fb1e27ce97/ea0f6e9a839043c287fa2f689c4f602e_1152x797.jpg",
+      image: "./images/master-cardigan.jpg",
       excerpt: "Почему я объединила мастерскую, дневник процесса и небольшие дропы вязаных сумок на одном сайте — и как рождается вещь от карандашного эскиза до последней петли.",
       sourcesUsed: ["Голосовая заметка мастера #01 (14 мин)", "Архив эскизов коллекции Осень", "Серия из 8 студийных фото"],
       contentHtml: `
@@ -67,7 +67,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-008",
-      image: "https://files.mediiia.ru/postimages/60899/4b53a30f9e0a435f84764f56d5520b7e/50156e78b8a748a88fe7f3f5073d8956_1152x643.jpg",
+      image: "./images/cables-process.jpg",
       excerpt: "Честный разговор о том, почему роспуск связанного полотна — это не ошибка и не потеря времени, а естественная часть поиска пропорций и плотности.",
       sourcesUsed: ["Анонимизированные вопросы читателей (7 шт.)", "Аудиозаметка после переделки сумки «Мох»", "Фото двух вариантов донышка"],
       contentHtml: `
@@ -88,7 +88,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-014",
-      image: "https://files.mediiia.ru/postimages/60898/c6684879cad4471bb18742c130f2d7e3/caa4e46a3ed443e4a4323daadf70f34e_1152x643.png",
+      image: "./images/floral-bags-desk.jpg",
       excerpt: "Пять точек одного рабочего дня в студии paklena: от утреннего разбора эскизов в 09:00 до вечерней фиксации петель на завтра.",
       sourcesUsed: ["Серия из 12 репортажных снимков", "Таймкод-заметки рабочего стола", "Карточка текущего проекта в БД"],
       contentHtml: `
@@ -114,7 +114,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-003",
-      image: "https://files.mediiia.ru/postimages/63514/7f2094722f0a4b2da4d573fdf49901df/d833fd722f854acf94ae6ad839ee39bf_1152x797.jpg",
+      image: "./images/floral-bag-yellow.jpg",
       excerpt: "Как карандашная сетка в блокноте превратилась в фактурную сумку оттенка лесного мха: выбор смесового хлопка, укрепление стенок и проверка формы.",
       sourcesUsed: ["Скан эскиза из рабочего блокнота", "Карточка изделия Сумка «Мох»", "Протокол замеров после ВТО"],
       contentHtml: `
@@ -135,7 +135,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-002",
-      image: "https://files.mediiia.ru/postimages/63514/b1bb1385e43f40d2bb55bd5dac3cda16/a87f34b08bc94f2ebdaca36b2107df04_1152x797.jpg",
+      image: "./images/yarn-swatch.jpg",
       excerpt: "Как мы подбираем спокойные природные тона пряжи на рынках Москвы и Ташкента и почему проверяем каждый моток только при естественном утреннем свете.",
       sourcesUsed: ["Каталог этикеток пряжи (5 артикулов)", "Сравнительная таблица образцов", "Фото раскладки при дневном свете"],
       contentHtml: `
@@ -154,7 +154,7 @@ window.PAKLENA_DATA = {
       author: "Текст и фото: Лена",
       state: "ОПУБЛИКОВАН (PUBLISHED)",
       pipelineId: "PKL-2026-021",
-      image: "https://files.mediiia.ru/postimages/60899/1d98f362dfe24f728618ea81b314b5e7/bbdb1809b84b465bb82d719ee9c59ff7_1152x643.jpg",
+      image: "./images/tote-bags-master.jpg",
       excerpt: "Новая сумка начинается с вопроса. Подводим итоги первого полугодия работы студии и делимся заметками с рабочего стола за февраль.",
       sourcesUsed: ["Отчёт за 6 месяцев работы медиа", "3 заметки с рабочего стола (05, 12, 18 фев)", "Анонс МК «Вязаные текстуры»"],
       contentHtml: `
@@ -174,7 +174,7 @@ window.PAKLENA_DATA = {
       date: "24 сентября",
       duration: "40 минут практики",
       author: "Текст и фото: Лена",
-      image: "https://files.mediiia.ru/postimages/60897/34eab3fa0808440685f3b8a9027bf841/a53d1b8d64bb44e091fe89b70f7295c4_1152x643.png",
+      image: "./images/yarn-swatch.jpg",
       summary: "Пошаговое руководство по отвязу образца в трёх фактурах (платочная вязка, лицевая гладь, жемчужный узор) и замеру плотности до и после ВТО.",
       tools: [
         "Пряжа выбранного артикула (остаток от 25 г)",
@@ -208,7 +208,7 @@ window.PAKLENA_DATA = {
       date: "18 ноября",
       duration: "45 минут практики",
       author: "Текст и фото: Лена",
-      image: "https://files.mediiia.ru/postimages/60898/f400b9de074949a99ddc46a2a4a8b998/db809e8b016f4bd7b607e335a08e87e6_1152x643.png",
+      image: "./images/cables-process.jpg",
       summary: "Как всего из двух базовых петель собрать платочную вязку, гладкое полотно и упругую резинку 1×1. Упражнение «квадрат 20×20».",
       tools: [
         "Гладкая светлая пряжа средней толщины (100–120 м / 50 г)",
@@ -241,7 +241,7 @@ window.PAKLENA_DATA = {
       date: "12 апреля",
       duration: "35 минут практики",
       author: "Текст и фото: Алена",
-      image: "https://files.mediiia.ru/postimages/60894/6c3b5a823fd3404180892f6f0a963831/cb8343c743764d0c8d620c84dcd12559_1152x643.png",
+      image: "./images/floral-bags-desk.jpg",
       summary: "Четыре шага незаметного вертикального соединения деталей с лицевой стороны (матрасный шов), благодаря которому сумка или жилет выглядят цельновязаными.",
       tools: [
         "Трикотажная игла с тупым кончиком и широким ушком",
@@ -281,7 +281,7 @@ window.PAKLENA_DATA = {
       materials: "Включены в стоимость (хлопковый шнур, крючок 4.5 мм, игла, пыльник)",
       price: "3 500 ₽",
       location: "Москва, ул. Студийная, мастерская paklena",
-      image: "https://files.mediiia.ru/postimages/60898/23dc4fe122ad40f7846174adc64cbb97/e79d131a74264f85b19a8c01b67a133f_1152x643.png",
+      image: "./images/floral-bag-yellow.jpg",
       description: "Камерный субботний мастер-класс, на котором вы с нуля свяжете фактурный мешочек на кулиске по лекалам коллекции paklena и унесёте домой готовую вещь.",
       agenda: [
         "12:00–12:30 — Знакомство с пряжей, выбор оттенка и разбор конструкции донышка",
@@ -300,7 +300,7 @@ window.PAKLENA_DATA = {
       materials: "3 вида пряжи (хлопок, меринос, лён), спицы и рабочая тетрадь включены",
       price: "3 200 ₽",
       location: "Мастерская paklena / Онлайн-подключение",
-      image: "https://files.mediiia.ru/postimages/60897/5ca7033fa17b482bb41dd839822a270d/3e16315cb90b4abdaceac122cdf872d2_1152x643.png",
+      image: "./images/yarn-swatch.jpg",
       description: "Практикум по февральской теме месяца «Новые формы, первые идеи»: учимся читать свойства нити, строить личную библиотеку фактур и рассчитывать усадку без ошибок.",
       agenda: [
         "13:00–13:30 — Как состав пряжи (хлопок vs смесовый шнур) влияет на форму сумки и одежды",
@@ -318,7 +318,7 @@ window.PAKLENA_DATA = {
       materials: "Деревянные спицы, моточек мягкой пряжи и печатная памятка остаются у вас",
       price: "3 500 ₽",
       location: "Москва / Выездная камерная встреча в Ташкенте (по записи)",
-      image: "https://files.mediiia.ru/postimages/60893/5959c90333ca4ef0b75e17e76cbeeeab/6f29c19edbb5484fba77b399a2ff33d0_1152x643.png",
+      image: "./images/cables-process.jpg",
       description: "Без сложных схем и спешки: постановка рук, классический набор, лицевая и изнаночная петля, закрытие края на примере небольшого шарфа-косынки или подставки.",
       agenda: [
         "12:00–12:40 — Выбор инструмента, постановка рук без зажима плеч и эластичный набор",
@@ -340,7 +340,7 @@ window.PAKLENA_DATA = {
       dimensions: "28 × 24 × 8 см (проверено мастером после ВТО)",
       technique: "Вязание крючком, плотные столбики без накида, усиленное дно",
       care: "Ручная стирка при температуре до 30 °C; Не выкручивать и не отбеливать; Сушить горизонтально, расправив форму",
-      image: "https://files.mediiia.ru/postimages/63514/d9ca57005d40404a9eba188a68792989/3f4657fdb4a44e6c84664822f464066a_1152x797.png",
+      image: "./images/tote-bags-master.jpg",
       linkedArticleId: "art-4"
     },
     {
@@ -353,7 +353,7 @@ window.PAKLENA_DATA = {
       dimensions: "18 × 16 × 6 см",
       technique: "Круговое вязание крючком без шва, плетёная кулиска",
       care: "Деликатная ручная стирка до 30 °C в мешочке; сушить на полотенце вдали от батарей",
-      image: "https://files.mediiia.ru/postimages/63514/b1bb1385e43f40d2bb55bd5dac3cda16/a87f34b08bc94f2ebdaca36b2107df04_1152x797.jpg",
+      image: "./images/floral-bag-yellow.jpg",
       linkedArticleId: "art-5"
     },
     {
@@ -366,7 +366,7 @@ window.PAKLENA_DATA = {
       dimensions: "34 × 29 × 10 см (вмещает ноутбук 13” и блокнот А4)",
       technique: "Комбинированная жемчужная фактура спицами 4.5 мм + сборка матрасным швом",
       care: "Ручная чистка мягкой губкой или стирка до 30 °C без отжима; горизонтальная сушка",
-      image: "https://files.mediiia.ru/postimages/60900/cee2075b40d54cfd995f7d7a4b45ca86/f1eb2a6e1326402ca2bde59097cc8cb0_1152x643.png",
+      image: "./images/floral-bags-desk.jpg",
       linkedArticleId: "art-6"
     }
   ],
